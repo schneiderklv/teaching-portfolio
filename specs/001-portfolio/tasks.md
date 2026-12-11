@@ -1,0 +1,13 @@
+# Tasks and verification
+- [x] Confirm navigation and content scope against approved portfolio.
+- [x] Define visual system, shared navigation and accessible structure.
+- [x] Prepare original portrait, teaching images and actual PDF.
+- [x] Implement nine static pages and project routes.
+- [x] Implement interactive curriculum stages, expandable modules and image dialogs.
+- [x] Implement three original multiple-choice exercises and academic argument self-review.
+- [x] Add download, mailto and external project link.
+- [x] Check static links, assets, titles, navigation, HTML structure and JS syntax.
+- [x] Test curriculum selection, quiz feedback/reset and argument review/reset against a minimal DOM adapter.
+- [ ] Browser-based verification: attempted; executable unavailable in execution environment. Run tests/browser_check.py on a computer with Playwright + Chromium before publishing.
+- [ ] Verify external Academic Writing Lab availability in a normal browser.
+- [ ] Confirm public sharing permission for PDF (contains telephone number), portrait and original learning materials.
