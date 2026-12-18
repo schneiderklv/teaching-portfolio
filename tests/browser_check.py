@@ -32,6 +32,11 @@ with sync_playwright() as p:
     page.screenshot(path=f'site-home-{width}.png',full_page=True)
     if width==390:
      page.get_by_role('button',name='Menu').click();assert page.get_by_role('navigation').is_visible();page.keyboard.press('Escape');assert not page.get_by_role('navigation').is_visible()
+   if 'profile' in str(f):
+    page.goto(target+'#de')
+    assert page.locator('#de').get_attribute('open') is not None
+    page.locator('#de summary').click()
+    assert page.locator('#de').get_attribute('open') is None
    if 'expertise' in str(f):
     page.get_by_role('button',name='Design Objectives & curriculum').click();assert page.locator('#panel-design').is_visible();assert not page.locator('#panel-diagnose').is_visible()
    if 'aviation-english' in str(f):
@@ -41,7 +46,12 @@ with sync_playwright() as p:
     page.locator('[data-enlarge]').first.click();assert page.locator('dialog').is_visible();page.keyboard.press('Escape');assert not page.locator('dialog').is_visible()
     page.get_by_role('radio',name='have no choice in the matter').check();page.get_by_role('button',name='Check answer').click();assert 'Correct.' in page.locator('.result').inner_text()
    if 'professional-english' in str(f):
-    page.get_by_role('radio',name='Assigning a task to another person or system').check();page.get_by_role('button',name='Check answer').click();assert 'Correct.' in page.locator('.result').inner_text()
+    page.get_by_role('radio',name='I’ll check the timetable').check()
+    page.get_by_role('button',name='Check answer').click()
+    assert 'Not quite.' in page.locator('.result').inner_text()
+    page.get_by_role('button',name='Reset').click()
+    assert page.locator('.result').inner_text() == '' 
+    page.get_by_role('radio',name='I’ll ask AI to draft the email.').check();page.get_by_role('button',name='Check answer').click();assert 'Correct.' in page.locator('.result').inner_text()
    if 'academic-writing-lab' in str(f):
     for i in range(4):page.locator('textarea').nth(i).fill('Example text '+str(i+1))
     page.get_by_role('button',name='Review structure').click();assert 'Your argument:' in page.locator('.result').inner_text()
